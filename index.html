@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반응형 웹 페이지</title>
+    <!-- Tailwind CSS CDN을 로드하여 기본 스타일링에 활용합니다. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /*
+         * 전역 스타일
+         * 모든 요소에 'Inter' 폰트를 적용하고, 박스 모델을 border-box로 설정합니다.
+         */
+        body {
+            font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc; /* Tailwind: bg-slate-50 */
+            color: #1e293b; /* Tailwind: text-slate-800 */
+        }
+
+        /*
+         * 모바일 우선 스타일 (기본)
+         * 작은 화면에 최적화된 스타일을 먼저 정의합니다.
+         */
+        .container {
+            max-width: 100%;
+            padding: 1rem; /* Tailwind: p-4 */
+            margin: 0 auto; /* 중앙 정렬 */
+            text-align: center;
+        }
+
+        .header {
+            background-color: #3b82f6; /* Tailwind: bg-blue-500 */
+            color: white;
+            padding: 1.5rem 1rem; /* Tailwind: py-6 px-4 */
+            border-radius: 0.5rem; /* Tailwind: rounded-md */
+            margin-bottom: 1rem; /* Tailwind: mb-4 */
+        }
+
+        .header h1 {
+            font-size: 1.875rem; /* Tailwind: text-3xl */
+            font-weight: bold; /* Tailwind: font-bold */
+        }
+
+        .content-card {
+            background-color: white;
+            padding: 1.5rem; /* Tailwind: p-6 */
+            border-radius: 0.75rem; /* Tailwind: rounded-xl */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* Tailwind: shadow-md */
+            margin-bottom: 1rem; /* Tailwind: mb-4 */
+        }
+
+        .content-card h2 {
+            font-size: 1.5rem; /* Tailwind: text-2xl */
+            font-weight: bold;
+            margin-bottom: 0.75rem; /* Tailwind: mb-3 */
+            color: #1e40af; /* Tailwind: text-blue-700 */
+        }
+
+        .content-card p {
+            font-size: 1rem; /* Tailwind: text-base */
+            line-height: 1.6;
+            margin-bottom: 1rem; /* Tailwind: mb-4 */
+        }
+
+        .feature-image {
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem; /* Tailwind: rounded-md */
+            margin-top: 1rem; /* Tailwind: mt-4 */
+            object-fit: cover;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #10b981; /* Tailwind: bg-emerald-500 */
+            color: white;
+            padding: 0.75rem 1.5rem; /* Tailwind: py-3 px-6 */
+            border-radius: 0.5rem; /* Tailwind: rounded-lg */
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            margin-top: 1rem; /* Tailwind: mt-4 */
+        }
+
+        .button:hover {
+            background-color: #059669; /* Tailwind: hover:bg-emerald-600 */
+        }
+
+        /*
+         * PC 및 태블릿용 스타일 (데스크톱 우선)
+         * 화면 너비가 768px 이상일 때 적용됩니다.
+         * Tailwind의 'md' breakpoint에 해당합니다.
+         */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 800px; /* PC에서는 최대 너비 제한 */
+                padding: 2rem; /* Tailwind: p-8 */
+            }
+
+            .header {
+                padding: 3rem 2rem; /* Tailwind: py-12 px-8 */
+                margin-bottom: 2rem; /* Tailwind: mb-8 */
+            }
+
+            .header h1 {
+                font-size: 3rem; /* Tailwind: text-5xl */
+            }
+
+            .content-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr; /* 두 개의 컬럼으로 구성 */
+                gap: 1.5rem; /* Tailwind: gap-6 */
+            }
+
+            .content-card {
+                padding: 2rem; /* Tailwind: p-8 */
+            }
+
+            .content-card h2 {
+                font-size: 1.875rem; /* Tailwind: text-3xl */
+            }
+
+            .content-card p {
+                font-size: 1.125rem; /* Tailwind: text-lg */
+            }
+
+            .feature-image {
+                max-width: 60%; /* PC에서는 이미지 크기 조절 */
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .button {
+                padding: 1rem 2rem; /* Tailwind: py-4 px-8 */
+            }
+        }
+
+        /* PC 화면에서 이미지와 텍스트를 나란히 배치하는 레이아웃 */
+        @media (min-width: 1024px) {
+            .hero-section {
+                display: flex;
+                align-items: center;
+                gap: 2rem; /* Tailwind: gap-8 */
+                text-align: left;
+                margin-bottom: 2rem;
+            }
+
+            .hero-text {
+                flex: 1;
+            }
+
+            .hero-image {
+                flex: 1;
+                max-width: 50%;
+            }
+
+            .feature-image {
+                max-width: 100%; /* PC 레이아웃에 맞춰 다시 100%로 설정 */
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>모바일 & PC 반응형 페이지</h1>
+            <p>QR 코드를 통해 접속해보세요!</p>
+        </header>
+
+        <section class="hero-section">
+            <div class="hero-text content-card">
+                <h2>환영합니다!</h2>
+                <p>이 페이지는 모바일 기기에서도, PC에서도 최적의 사용자 경험을 제공하도록 설계되었습니다. 기기 크기에 맞춰 레이아웃과 디자인이 자동으로 조정됩니다.</p>
+                <a href="#" class="button">더 알아보기</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://placehold.co/600x400/805ad5/ffffff?text=Responsive+Design" alt="반응형 디자인 예시 이미지" class="feature-image">
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <div class="content-card">
+                <h2>모바일 최적화</h2>
+                <p>작은 화면에서도 텍스트가 잘 보이고 버튼을 쉽게 누를 수 있도록 디자인되었습니다.</p>
+                <img src="https://placehold.co/400x300/e0e7ff/1e40af?text=Mobile+View" alt="모바일 뷰 예시" class="feature-image">
+            </div>
+            <div class="content-card">
+                <h2>데스크톱 경험</h2>
+                <p>큰 화면에서는 콘텐츠가 여러 열로 배열되어 한눈에 많은 정보를 볼 수 있습니다.</p>
+                <img src="https://placehold.co/400x300/ffedd5/9a3412?text=Desktop+View" alt="데스크톱 뷰 예시" class="feature-image">
+            </div>
+        </section>
+
+        <footer class="content-card mt-8">
+            <p>&copy; 2025 반응형 웹 페이지. 모든 권리 보유.</p>
+        </footer>
+    </div>
+</body>
+</html>
